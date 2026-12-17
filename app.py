@@ -6,7 +6,9 @@ from typing import AsyncIterator
 import joblib
 import pandas as pd
 from fastapi import FastAPI, Request
-from pydantic import BaseModel
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "maternal_risk_model.joblib"
@@ -14,12 +16,20 @@ METADATA_PATH = BASE_DIR / "models" / "model_metadata.json"
 
 
 class PredictionRequest(BaseModel):
-    Age: float
-    SystolicBP: float
-    DiastolicBP: float
-    BS: float
-    BodyTemp: float
-    HeartRate: float
+    model_config = ConfigDict(allow_inf_nan=False)
+
+    Age: float = Field(ge=10, le=70, description="Age in years")
+    SystolicBP: float = Field(
+        ge=50, le=250, description="Systolic pressure in mmHg"
+    )
+    DiastolicBP: float = Field(
+        ge=30, le=150, description="Diastolic pressure in mmHg"
+    )
+    BS: float = Field(ge=1, le=50, description="Blood sugar in mmol/L")
+    BodyTemp: float = Field(
+        ge=80, le=110, description="Body temperature in degrees Fahrenheit"
+    )
+    HeartRate: float = Field(ge=20, le=250, description="Heart rate in bpm")
 
 
 @asynccontextmanager
@@ -46,16 +56,16 @@ app = FastAPI(
     description="Educational prediction demo; not for clinical decisions.",
     lifespan=lifespan,
 )
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static",
+)
 
 
 @app.get("/")
-async def root() -> dict[str, str]:
-    return {
-        "message": "Maternal Health Risk API",
-        "docs": "/docs",
-        "health": "/health",
-        "prediction": "POST /predict",
-    }
+async def root() -> FileResponse:
+    return FileResponse(BASE_DIR / "static" / "index.html")
 
 
 @app.get("/health")

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>Maternal Health Risk | Prediction Demo</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Maternal Health Risk home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 27s-9.5-5.7-9.5-13.2A5.3 5.3 0 0 1 16 10.1a5.3 5.3 0 0 1 9.5 3.7C25.5 21.3 16 27 16 27Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M9.5 16h4l2-3.5 2.2 7 1.8-3.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Maternal<span class="brand-light">Health</span></span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#predictor">Risk check</a>
+        <a href="/docs" target="_blank" rel="noreferrer">API docs <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> MODEL-POWERED LEARNING DEMO</p>
+          <h1>A little insight<br>can go a <span>long way.</span></h1>
+          <p class="hero-text">Explore how six routine health measurements map to a model-estimated risk category.</p>
+          <div class="hero-note">
+            <span class="note-icon" aria-hidden="true">✳</span>
+            <span>For learning and exploration only. Not a medical assessment.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="heart">
+            <svg viewBox="0 0 112 112" fill="none">
+              <path d="M56 91S20 69.5 20 41.5C20 20 47.1 13.5 56 34c8.9-20.5 36-14 36 7.5C92 69.5 56 91 56 91Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="3"/>
+              <path d="M29 55h17l8-14 10 31 8-17h11" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="float-label label-one">6 health signals</span>
+          <span class="float-label label-two">3 risk classes</span>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">✦</span>
+        </div>
+      </section>
+
+      <section class="workspace" id="predictor">
+        <div class="panel form-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PREDICTION INPUT</p>
+              <h2>Enter health measurements</h2>
+            </div>
+            <span class="step-badge">01 <span>/ 02</span></span>
+          </div>
+          <p class="panel-intro">All measurements are required. Use the units shown beside each field.</p>
+
+          <form id="prediction-form">
+            <div class="field-grid">
+              <label class="field" for="Age">
+                <span class="field-label">Age <span class="unit">YEARS</span></span>
+                <input id="Age" name="Age" type="number" min="10" max="70" step="any" placeholder="e.g. 25" required>
+                <span class="field-range">Range: 10–70</span>
+              </label>
+              <label class="field" for="SystolicBP">
+                <span class="field-label">Systolic pressure <span class="unit">MMHG</span></span>
+                <input id="SystolicBP" name="SystolicBP" type="number" min="50" max="250" step="any" placeholder="e.g. 120" required>
+                <span class="field-range">Range: 50–250</span>
+              </label>
+              <label class="field" for="DiastolicBP">
+                <span class="field-label">Diastolic pressure <span class="unit">MMHG</span></span>
+                <input id="DiastolicBP" name="DiastolicBP" type="number" min="30" max="150" step="any" placeholder="e.g. 80" required>
+                <span class="field-range">Range: 30–150</span>
+              </label>
+              <label class="field" for="BS">
+                <span class="field-label">Blood sugar <span class="unit">MMOL/L</span></span>
+                <input id="BS" name="BS" type="number" min="1" max="50" step="any" placeholder="e.g. 7.0" required>
+                <span class="field-range">Range: 1–50</span>
+              </label>
+              <label class="field" for="BodyTemp">
+                <span class="field-label">Body temperature <span class="unit">°F</span></span>
+                <input id="BodyTemp" name="BodyTemp" type="number" min="80" max="110" step="any" placeholder="e.g. 98.6" required>
+                <span class="field-range">Range: 80–110 °F</span>
+              </label>
+              <label class="field" for="HeartRate">
+                <span class="field-label">Heart rate <span class="unit">BPM</span></span>
+                <input id="HeartRate" name="HeartRate" type="number" min="20" max="250" step="any" placeholder="e.g. 72" required>
+                <span class="field-range">Range: 20–250</span>
+              </label>
+            </div>
+            <div class="form-footer">
+              <p><span class="lock-icon" aria-hidden="true">◇</span> Values are sent to this local demo API.</p>
+              <button class="submit-button" type="submit">
+                <span>Estimate risk</span><span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="panel result-panel" aria-live="polite">
+          <div class="panel-heading result-heading">
+            <div>
+              <p class="eyebrow">MODEL OUTPUT</p>
+              <h2>Your result</h2>
+            </div>
+            <span class="step-badge">02 <span>/ 02</span></span>
+          </div>
+          <div id="result-empty" class="result-empty">
+            <div class="empty-art" aria-hidden="true">
+              <span class="empty-ring ring-back"></span>
+              <span class="empty-ring ring-front"></span>
+              <span class="empty-center">✳</span>
+            </div>
+            <h3>Ready when you are</h3>
+            <p>Complete the measurements and select <strong>Estimate risk</strong> to see the model output.</p>
+          </div>
+          <div id="result-content" class="result-content" hidden>
+            <p class="result-caption">PREDICTED CATEGORY</p>
+            <div class="risk-pill" id="risk-level"></div>
+            <p class="probability-title">Probability by category</p>
+            <div id="probabilities" class="probability-list"></div>
+          </div>
+          <div id="error-message" class="error-message" role="alert" hidden></div>
+          <div class="result-disclaimer">
+            <span aria-hidden="true">ⓘ</span>
+            <p>This model is an educational example, not a medical device. Do not use it to make health decisions.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Maternal Health Risk <span class="footer-separator">·</span> Educational demo</span>
+      <a href="/docs" target="_blank" rel="noreferrer">Explore the API <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

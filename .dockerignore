@@ -1,0 +1,9 @@
+.git
+.github
+.pytest_cache
+__pycache__
+env
+models
+tests
+*.ipynb
+*.py[cod]
